@@ -37,3 +37,14 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### IntelliJ and build output ###
+.idea/
+/out/
+bin/
+*.class
+*.jar
+*.war
+*.zip
+*.exe
+*.log

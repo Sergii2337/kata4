@@ -9,22 +9,19 @@ import java.util.UUID;
 
 public class CreateRoomUseCase implements CreateRoom {
 
-    private final RoomRepository repository;
+    private final RoomRepository roomRepository;
 
-    public CreateRoomUseCase(RoomRepository repository) {
-        this.repository = repository;
+    public CreateRoomUseCase(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
     }
 
     @Override
     public Room createRoom(String name) {
-        if(name == null) {
-            throw new InvalidRoomNameException("Room name cannot be null");
+        if (name == null || name.isBlank()) {
+            throw new InvalidRoomNameException("Room name is required");
         }
-        if(name.isBlank()) {
-            throw new InvalidRoomNameException("Room name cannot be empty");
-        }
-        Room created = new Room(UUID.randomUUID().toString(), name);
-        repository.save(created);
-        return created;
+        Room newRoom = new Room(UUID.randomUUID().toString(), name);
+        this.roomRepository.save(newRoom);
+        return newRoom;
     }
 }

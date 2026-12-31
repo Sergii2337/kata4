@@ -24,7 +24,7 @@ public class Main {
         createRoom.createRoom("General");
         createRoom.createRoom("Chess");
 
-        RoomWebService webService = new RoomWebService(listRooms, findRoom, createRoom);
+        RoomWebService webService = new RoomWebService(findRoom, listRooms, createRoom);
         webService.start(PORT);
     }
 }

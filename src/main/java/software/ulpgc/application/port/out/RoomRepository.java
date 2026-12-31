@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface RoomRepository {
-    Optional<Room> findById(String id);
     void save(Room room);
     List<Room> findAllRooms();
+    Optional<Room> findRoomById(String id);
 }

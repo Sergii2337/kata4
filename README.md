@@ -225,5 +225,4 @@ He usado Claude (Anthropic) como apoyo en esta repetición. Esto es lo que ha he
 
 - Escribió la clase Main, las pruebas y este README.
 - Me recomendó usar excepciones propias para distinguirlas con mayor facilidad.
-- Corrigió la comprobación del nombre en CreateRoomUseCase.
 - Revisó el código y lo probó con curl.

@@ -43,7 +43,7 @@ El servicio escucha en el puerto 8080.
 
 Todas estas respuestas llevan el tipo application/json. Los errores tienen siempre la misma forma: un objeto con el campo error.
 
-Las salas se guardan en memoria, así que se pierden al parar el servicio. Al arrancar siempre hay dos de ejemplo: General y Chess.
+Las salas se guardan en memoria, así que se pierden al parar el servicio. Al arrancar siempre hay dos de ejemplo: Pallet Town y Cerulean City.
 
 ## Ejemplos de peticiones y respuestas
 
@@ -58,19 +58,19 @@ curl -i http://localhost:8080/rooms
 Estado 200:
 
 ```json
-[{"id":"6e39c837-d734-414c-8678-e9d8f71cc06d","name":"General"},{"id":"d5bcd25c-0af5-49c6-a20d-3b614c19e46e","name":"Chess"}]
+[{"id":"a56bf206-6528-444f-bf2d-bd69b5637e88","name":"Pallet Town"},{"id":"fbfb3a95-ec09-49d4-9476-e90eed622bc4","name":"Cerulean City"}]
 ```
 
 ### Crear una sala
 
 ```bash
-curl -i -X POST http://localhost:8080/rooms -H "Content-Type: application/json" -d '{"name":"Pokemon"}'
+curl -i -X POST http://localhost:8080/rooms -H "Content-Type: application/json" -d '{"name":"Lavender Town"}'
 ```
 
 Estado 201:
 
 ```json
-{"id":"e632d197-8c3e-4aa0-ab49-4763687fc62e","name":"Pokemon"}
+{"id":"af83ff2c-a695-4980-89fd-133a6e2d45ef","name":"Lavender Town"}
 ```
 
 ### Buscar una sala por su id
@@ -84,7 +84,7 @@ curl -i http://localhost:8080/rooms/ID
 Estado 200:
 
 ```json
-{"id":"e632d197-8c3e-4aa0-ab49-4763687fc62e","name":"Pokemon"}
+{"id":"af83ff2c-a695-4980-89fd-133a6e2d45ef","name":"Lavender Town"}
 ```
 
 ### Buscar una sala que no existe
@@ -217,7 +217,7 @@ Cada repetición mantiene el dominio, las tres operaciones y la separación de r
 
 - Repetición 1 (30/12/2026): servicio de salas con las rutas GET /rooms, GET /rooms/{id} y POST /rooms.
 - Repetición 2 (31/12/2026): mismas rutas y misma estructura, con el código escrito de nuevo. La variación está en la validación del nombre: en la repetición 1 había un mensaje para el nombre nulo y otro para el nombre vacío, y en esta hay uno solo, "Room name is required".
-- Repetición 3: PENDIENTE
+- Repetición 3 (01/01/2027): mismas rutas. Se conservan el dominio, los casos de uso y el almacén de la repetición 2, y se vuelve a escribir la parte web con Javalin. La variación está en los datos de ejemplo, que ahora son lugares de Pokémon: Pallet Town y Cerulean City.
 
 ## Uso de IA
 

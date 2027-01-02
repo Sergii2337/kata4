@@ -38,7 +38,7 @@ public class RoomWebService {
 
     private void init(JavalinConfig config) {
         config.routes.get("/rooms", this::list);
-        config.routes.get("/{id}", this::find);
+        config.routes.get("/rooms/{id}", this::find);
         config.routes.post("/rooms", this::create);
 
         config.routes.exception(InvalidJsonException.class, (e, ctx) -> sendError(ctx, BAD_REQUEST, e));
